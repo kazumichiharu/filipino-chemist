@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Filipino Chemists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .science-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .science-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .card {
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg) scale(1.5);
+            z-index: 50;
+        }
+        
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        
+        .card-front {
+            transform: rotateY(180deg);
+        }
+        
+        .card-back {
+            transform: rotateY(0deg);
+        }
+        
+        .quit-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .quit-btn:hover {
+            transform: translateX(10px);
+        }
+        
+        .play-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            transition: all 0.3s ease;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+    </style>
+</head>
+<body class="science-bg min-h-screen">
+    <!-- Floating Science Elements -->
+    <div class="floating-element top-10 left-10" style="animation-delay: 0s;">
+        <svg width="60" height="60" viewBox="0 0 100 100" class="text-white opacity-20">
+            <path d="M30 70 L50 30 L70 70 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+            <circle cx="50" cy="60" r="8" fill="currentColor" opacity="0.6"/>
+        </svg>
+    </div>
+    
+    <div class="floating-element top-20 right-20" style="animation-delay: 2s;">
+        <svg width="50" height="50" viewBox="0 0 100 100" class="text-white opacity-15">
+            <path d="M20 50 Q50 20 80 50 Q50 80 20 50" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="35" cy="50" r="3" fill="currentColor"/>
+            <circle cx="65" cy="50" r="3" fill="currentColor"/>
+        </svg>
+    </div>
+    
+    <div class="floating-element bottom-20 left-20" style="animation-delay: 4s;">
+        <svg width="40" height="40" viewBox="0 0 100 100" class="text-white opacity-25">
+            <rect x="20" y="30" width="60" height="40" rx="5" stroke="currentColor" stroke-width="2" fill="none"/>
+            <circle cx="35" cy="50" r="4" fill="currentColor" opacity="0.7"/>
+            <circle cx="65" cy="50" r="4" fill="currentColor" opacity="0.7"/>
+        </svg>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-8">
+        <!-- Title -->
+        <h1 class="text-5xl md:text-7xl font-bold text-white text-center mb-16 drop-shadow-lg">
+            Top 10 Filipino Chemists
+        </h1>
+
+        <!-- Menu Screen -->
+        <div id="menuScreen" class="text-center">
+            <div class="space-y-8">
+                <button id="playBtn" class="play-btn px-12 py-4 text-2xl font-semibold text-white rounded-full shadow-lg hover:shadow-xl transform transition-all duration-300">
+                    🧪 Play
+                </button>
+                <br>
+                <button id="quitBtn" class="quit-btn bg-gray-600 hover:bg-gray-700 px-12 py-4 text-2xl font-semibold text-white rounded-full shadow-lg">
+                    ❌ Quit
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="hidden w-full max-w-6xl">
+            <div class="grid grid-cols-5 gap-6 justify-items-center">
+                <!-- Cards will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Overlay -->
+    <div id="cardOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-8">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="relative p-8">
+                <button id="closeCard" class="absolute top-4 right-4 w-10 h-10 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center text-xl font-bold transition-colors">
+                    ×
+                </button>
+                <div id="cardContent" class="flex flex-col md:flex-row gap-8">
+                    <!-- Content will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chemist data - you can edit the descriptions here
+        const chemists = [
+            {
+                name: "Dr. Alfredo Santos",
+                description: "A pioneering Filipino chemist known for his work in organic chemistry and natural products. He made significant contributions to the study of Philippine medicinal plants and their chemical compounds.",
+                image: "chemist1.jpg" // Place image in same folder and rename to chemist1.jpg
+            },
+            {
+                name: "Dr. Clara Lim-Sylianco",
+                description: "Renowned for her research in biochemistry and nutrition. She was instrumental in developing food preservation techniques and studying the nutritional value of Filipino foods.",
+                image: "chemist2.jpg"
+            },
+            {
+                name: "Dr. Paulo Campos",
+                description: "A distinguished physical chemist who contributed to the understanding of molecular structures and chemical bonding. His work advanced the field of theoretical chemistry in the Philippines.",
+                image: "chemist3.jpg"
+            },
+            {
+                name: "Dr. Maria Ylagan-Chua",
+                description: "An expert in analytical chemistry who developed innovative methods for chemical analysis. She played a crucial role in establishing quality control standards for Philippine industries.",
+                image: "chemist4.jpg"
+            },
+            {
+                name: "Dr. Benito Vergara",
+                description: "A plant biochemist who made groundbreaking discoveries in plant metabolism and photosynthesis. His research contributed to improving crop yields in tropical agriculture.",
+                image: "chemist5.jpg"
+            },
+            {
+                name: "Dr. Lourdes Cruz",
+                description: "A marine biochemist famous for her work on cone snail toxins. Her research led to the development of new painkillers and contributed to neuroscience research worldwide.",
+                image: "chemist6.jpg"
+            },
+            {
+                name: "Dr. Angel Alcala",
+                description: "A marine biologist and chemist who studied the chemical ecology of marine organisms. His work helped establish marine protected areas in the Philippines.",
+                image: "chemist7.jpg"
+            },
+            {
+                name: "Dr. Emerita de Guzman",
+                description: "A food chemist who specialized in food safety and nutrition. She developed methods for detecting food contaminants and improving food quality standards.",
+                image: "chemist8.jpg"
+            },
+            {
+                name: "Dr. Ricardo Lantican",
+                description: "An agricultural chemist who focused on soil chemistry and plant nutrition. His research helped improve farming practices and crop productivity in the Philippines.",
+                image: "chemist9.jpg"
+            },
+            {
+                name: "Dr. Gisela Padilla-Concepcion",
+                description: "A biochemist who made significant contributions to enzyme research and protein chemistry. Her work advanced understanding of metabolic processes in tropical organisms.",
+                image: "chemist10.jpg"
+            }
+        ];
+
+        let currentCard = null;
+
+        // Initialize the game
+        function init() {
+            const playBtn = document.getElementById('playBtn');
+            const quitBtn = document.getElementById('quitBtn');
+            const menuScreen = document.getElementById('menuScreen');
+            const gameScreen = document.getElementById('gameScreen');
+            const closeCard = document.getElementById('closeCard');
+            const cardOverlay = document.getElementById('cardOverlay');
+
+            // Play button
+            playBtn.addEventListener('click', () => {
+                menuScreen.classList.add('hidden');
+                gameScreen.classList.remove('hidden');
+                createCards();
+            });
+
+            // Quit button with random repositioning
+            quitBtn.addEventListener('click', () => {
+                const maxX = window.innerWidth - quitBtn.offsetWidth - 100;
+                const maxY = window.innerHeight - quitBtn.offsetHeight - 100;
+                const randomX = Math.random() * maxX + 50;
+                const randomY = Math.random() * maxY + 50;
+                
+                quitBtn.style.position = 'fixed';
+                quitBtn.style.left = randomX + 'px';
+                quitBtn.style.top = randomY + 'px';
+                quitBtn.style.zIndex = '100';
+            });
+
+            // Close card
+            closeCard.addEventListener('click', closeCardView);
+            cardOverlay.addEventListener('click', (e) => {
+                if (e.target === cardOverlay) {
+                    closeCardView();
+                }
+            });
+        }
+
+        function createCards() {
+            const gameScreen = document.getElementById('gameScreen');
+            const grid = gameScreen.querySelector('.grid');
+            grid.innerHTML = '';
+
+            chemists.forEach((chemist, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card w-32 h-40 relative cursor-pointer';
+                cardElement.innerHTML = `
+                    <div class="card-back bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg flex items-center justify-center">
+                        <svg width="60" height="60" viewBox="0 0 100 100" class="text-white">
+                            <path d="M30 70 L50 30 L70 70 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <circle cx="50" cy="60" r="8" fill="currentColor" opacity="0.8"/>
+                            <path d="M45 55 L55 55" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="card-front bg-white rounded-xl shadow-lg p-4 flex flex-col items-center justify-center">
+                        <div class="w-16 h-16 bg-gray-200 rounded-full mb-2 flex items-center justify-center">
+                            <span class="text-2xl">👨‍🔬</span>
+                        </div>
+                        <p class="text-xs font-semibold text-center">${chemist.name}</p>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => openCard(index));
+                grid.appendChild(cardElement);
+            });
+        }
+
+        function openCard(index) {
+            const chemist = chemists[index];
+            const cardContent = document.getElementById('cardContent');
+            const cardOverlay = document.getElementById('cardOverlay');
+
+            cardContent.innerHTML = `
+                <div class="md:w-1/3">
+                    <div class="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center mb-4">
+                        <img src="${chemist.image}" alt="${chemist.name}" class="w-full h-full object-cover rounded-lg" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg items-center justify-center">
+                            <span class="text-6xl">👨‍🔬</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">${chemist.name}</h2>
+                    <p class="text-gray-600 leading-relaxed text-lg">${chemist.description}</p>
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <h3 class="font-semibold text-blue-800 mb-2">🧪 Field of Expertise</h3>
+                        <p class="text-blue-700">Chemistry & Scientific Research</p>
+                    </div>
+                </div>
+            `;
+
+            cardOverlay.classList.remove('hidden');
+            cardOverlay.classList.add('flex');
+        }
+
+        function closeCardView() {
+            const cardOverlay = document.getElementById('cardOverlay');
+            cardOverlay.classList.add('hidden');
+            cardOverlay.classList.remove('flex');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9775ec6dc6cfbc3f',t:'MTc1NjU3NDA1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
